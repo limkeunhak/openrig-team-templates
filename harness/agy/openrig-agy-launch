@@ -1,0 +1,63 @@
+#!/bin/sh
+# Launcher for the Antigravity CLI (agy) as an OpenRig community harness (see agy.yaml).
+#
+# Environment it reads (all optional):
+#   OPENRIG_FIRST_INPUT   file holding OpenRig's startup text (set by OpenRig because the preset has first_input: true)
+#   AGY_SEAT_GUIDANCE     the seat's role file; a relative path resolves against this repository's root
+#   AGY_MODEL             passed as --model (see `agy models`); unset leaves agy's own default
+#   AGY_EFFORT            passed as --effort (low|medium|high|xhigh|max)
+#   AGY_SKIP_PERMISSIONS  1 (default) passes --dangerously-skip-permissions, matching the rigs' builtin:yolo; 0 keeps prompts
+#   AGY_TRUST_WORKSPACE   1 (default) trusts the seat's working directory for this session only; 0 shows agy's trust dialog
+set -eu
+
+# Managed run authority belongs to a parent runner, never to this TUI.
+if [ "${OPENRIG_RUN_ID+x}" = x ]; then
+  unset OPENRIG_RUN_ID OPENRIG_ACTIVITY_HOOK_TOKEN
+fi
+
+agy="${OPENRIG_AGY_BIN:-agy}"
+
+# Find this repository's root by following the installed symlink back to harness/agy/.
+self="$0"
+while [ -L "$self" ]; do
+  link=$(readlink "$self")
+  case "$link" in /*) self="$link" ;; *) self="$(dirname "$self")/$link" ;; esac
+done
+repo_root=$(cd "$(dirname "$self")/../.." && pwd -P)
+
+prompt=""
+if [ -n "${AGY_SEAT_GUIDANCE:-}" ]; then
+  case "$AGY_SEAT_GUIDANCE" in /*) guide="$AGY_SEAT_GUIDANCE" ;; *) guide="$repo_root/$AGY_SEAT_GUIDANCE" ;; esac
+  if [ -r "$guide" ]; then
+    prompt=$(cat "$guide" && printf '.')
+    prompt=${prompt%.}
+  else
+    echo "openrig-agy-launch: guidance not found: $guide (starting without it)" >&2
+  fi
+fi
+if [ -n "${OPENRIG_FIRST_INPUT:-}" ]; then
+  first=$(cat "$OPENRIG_FIRST_INPUT" && printf '.')
+  first=${first%.}
+  if [ -n "$prompt" ]; then
+    prompt="$prompt
+
+---
+
+$first"
+  else
+    prompt="$first"
+  fi
+fi
+
+set --
+[ "${AGY_SKIP_PERMISSIONS:-1}" = 0 ] || set -- --dangerously-skip-permissions
+# agy asks "Do you trust this folder?" for a new workspace and has no skip flag. --settings applies to this session
+# only and is never saved, so trusting the seat's working directory here leaves the person's settings.json untouched.
+if [ "${AGY_TRUST_WORKSPACE:-1}" != 0 ]; then
+  ws=$(pwd -P | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g')
+  set -- "$@" --settings "{\"trustedWorkspaces\":[\"$ws\"]}"
+fi
+[ -n "${AGY_MODEL:-}" ] && set -- "$@" --model "$AGY_MODEL"
+[ -n "${AGY_EFFORT:-}" ] && set -- "$@" --effort "$AGY_EFFORT"
+[ -n "$prompt" ] && set -- "$@" --prompt-interactive "$prompt"
+exec "$agy" "$@"

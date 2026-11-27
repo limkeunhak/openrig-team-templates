@@ -3,13 +3,13 @@ recommended: as-written
 seats:
   dev.qa:
     runtimes:
-      gemini: default
+      agy: default
       claude-code: default
 presets:
   as-written:
     dev.lead: claude-code
     dev.implementer: claude-code
-    dev.qa: gemini
+    dev.qa: agy
     dev.reviewer: claude-code
   all-claude:
     dev.lead: claude-code

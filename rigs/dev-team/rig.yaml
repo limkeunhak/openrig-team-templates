@@ -1,7 +1,7 @@
 version: "0.2"
 name: dev-team
 summary: >
-  구현 전담팀: design-team이 만든 docs/spec/을 입력으로 구현(Gemini), 테스트(Gemini), 코드 리뷰를 한다.
+  구현 전담팀: design-team이 만든 docs/spec/을 입력으로 구현(agy), 테스트(agy), 코드 리뷰를 한다.
 permission_policy: builtin:yolo
 non_interruptive: true
 
@@ -22,19 +22,19 @@ pods:
       - id: implementer
         label: "Core Developer"
         agent_ref: "local:agents/implementer"
-        runtime: gemini
+        runtime: agy
         profile: default
         cwd: "."
         env:
-          GEMINI_SEAT_GUIDANCE: rigs/dev-team/agents/implementer/guidance/role.md
+          AGY_SEAT_GUIDANCE: rigs/dev-team/agents/implementer/guidance/role.md
       - id: qa-tester
         label: "Automated QA Engineer"
         agent_ref: "local:agents/qa-tester"
-        runtime: gemini
+        runtime: agy
         profile: default
         cwd: "."
         env:
-          GEMINI_SEAT_GUIDANCE: rigs/dev-team/agents/qa-tester/guidance/role.md
+          AGY_SEAT_GUIDANCE: rigs/dev-team/agents/qa-tester/guidance/role.md
       - id: code-reviewer
         label: "Senior Code Reviewer"
         agent_ref: "local:agents/code-reviewer"

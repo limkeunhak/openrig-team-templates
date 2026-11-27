@@ -5,8 +5,8 @@
 | Seat | 역할 | Runtime |
 |---|---|---|
 | dev-lead | Engineering Manager | claude-code (opus) |
-| implementer | Core Developer | gemini |
-| qa-tester | Automated QA Engineer | gemini |
+| implementer | Core Developer | agy |
+| qa-tester | Automated QA Engineer | agy |
 | code-reviewer | Senior Code Reviewer | claude-code (opus) |
 
 ## 흐름
@@ -26,10 +26,10 @@ rig up <이 저장소>/rigs/dev-team/rig.yaml --cwd <대상 프로젝트> --name
 
 모든 seat은 `builtin:yolo`(권한 확인 없음)로 실행됩니다.
 
-## Gemini seat
+## agy seat
 
-Runtime이 `gemini`인 seat은 OpenRig 커뮤니티 하네스로 Gemini CLI를 실행합니다. 처음 한 번 저장소 루트에서
-`./install-gemini-harness.sh`를 실행하세요. Gemini 없이 전부 Claude로 띄우려면:
+Runtime이 `agy`인 seat은 OpenRig 커뮤니티 하네스로 Antigravity CLI(`agy`)를 실행합니다. 처음 한 번 저장소 루트에서
+`./install-agy-harness.sh`를 실행하세요. agy 없이 전부 Claude로 띄우려면:
 
 ```sh
 rig up https://github.com/limkeunhak/openrig-team-templates/tree/<commit>/rigs/dev-team --preset all-claude --target <빈 폴더> --cwd <대상 프로젝트>

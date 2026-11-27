@@ -1,7 +1,7 @@
 version: "0.2"
 name: fullstack-dev
 summary: >
-  통합 개발팀: lead가 docs/spec/PLAN.md를 먼저 쓰고, implementer가 구현, qa(Gemini)가 테스트, reviewer가 리뷰한다. 평소 개발용.
+  통합 개발팀: lead가 docs/spec/PLAN.md를 먼저 쓰고, implementer가 구현, qa(agy)가 테스트, reviewer가 리뷰한다. 평소 개발용.
 permission_policy: builtin:yolo
 non_interruptive: true
 
@@ -29,11 +29,11 @@ pods:
       - id: qa
         label: "QA & Test Engineer"
         agent_ref: "local:agents/qa"
-        runtime: gemini
+        runtime: agy
         profile: default
         cwd: "."
         env:
-          GEMINI_SEAT_GUIDANCE: rigs/fullstack-dev/agents/qa/guidance/role.md
+          AGY_SEAT_GUIDANCE: rigs/fullstack-dev/agents/qa/guidance/role.md
       - id: reviewer
         label: "Code Reviewer"
         agent_ref: "local:agents/reviewer"

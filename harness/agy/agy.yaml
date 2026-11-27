@@ -1,0 +1,14 @@
+# OpenRig community-harness preset for the Antigravity CLI (agy).
+# Installed by ./install-agy-harness.sh as $OPENRIG_HOME/community-harnesses/agy.yaml.
+format: 1
+name: agy
+command: openrig-agy-launch
+maintainer: openrig-team-templates
+limits:
+  - launch-only; no resume (a restore asks for a fresh start)
+  - OpenRig places no guidance, skills or startup files; the launcher prepends AGY_SEAT_GUIDANCE to the first prompt
+  - activity, usage-limit and approval prompts are read from the screen only
+  - checked against agy 1.5.17 flags only, not qualified by OpenRig
+startup_assisted: false
+first_input: true
+passes_model: false   # the launcher reads AGY_MODEL instead, so an all-claude preset never inherits an agy model name
