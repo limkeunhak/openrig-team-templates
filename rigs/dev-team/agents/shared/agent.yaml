@@ -1,0 +1,17 @@
+name: shared
+version: "1.0"
+description: OpenRig core plugin and Claude activity hooks shared by this team's seats
+
+resources:
+  plugins:
+    - id: openrig-core
+      source:
+        kind: local
+        path: openrig-home:plugins/openrig-core
+  runtime_resources:
+    - id: claude-activity-hooks
+      path: runtime/claude-activity-hooks.json
+      runtime: claude-code
+      type: claude_activity_hooks
+
+profiles: {}

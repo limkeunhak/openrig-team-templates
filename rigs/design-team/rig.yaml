@@ -1,0 +1,60 @@
+version: "0.2"
+name: design-team
+summary: >
+  설계 전담팀: 코드를 쓰지 않고 docs/spec/의 PRD.md, ARCHITECTURE.md, TASKS.md를 만들어 사람의 승인을 받는다. 신규 구축·대규모 설계용.
+permission_policy: builtin:yolo
+non_interruptive: true
+
+docs:
+  - path: README.md
+
+pods:
+  - id: design
+    label: Design
+    members:
+      - id: architect-lead
+        label: "Principal Architect"
+        agent_ref: "local:agents/architect-lead"
+        runtime: claude-code
+        model: opus
+        profile: default
+        cwd: "."
+      - id: explorer
+        label: "Codebase & Tech Researcher"
+        agent_ref: "local:agents/explorer"
+        runtime: claude-code
+        model: sonnet
+        profile: default
+        cwd: "."
+      - id: system-designer
+        label: "System Designer"
+        agent_ref: "local:agents/system-designer"
+        runtime: claude-code
+        model: opus
+        profile: default
+        cwd: "."
+      - id: spec-reviewer
+        label: "Critical Spec Reviewer"
+        agent_ref: "local:agents/spec-reviewer"
+        runtime: claude-code
+        model: opus
+        profile: default
+        cwd: "."
+    edges:
+      - kind: delegates_to
+        from: architect-lead
+        to: explorer
+      - kind: delegates_to
+        from: architect-lead
+        to: system-designer
+      - kind: delegates_to
+        from: architect-lead
+        to: spec-reviewer
+      - kind: collaborates_with
+        from: explorer
+        to: system-designer
+      - kind: can_observe
+        from: spec-reviewer
+        to: system-designer
+
+edges: []

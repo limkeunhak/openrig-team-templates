@@ -1,0 +1,61 @@
+version: "0.2"
+name: fullstack-dev
+summary: >
+  통합 개발팀: lead가 docs/spec/PLAN.md를 먼저 쓰고, implementer가 구현, qa(Gemini)가 테스트, reviewer가 리뷰한다. 평소 개발용.
+permission_policy: builtin:yolo
+non_interruptive: true
+
+docs:
+  - path: README.md
+
+pods:
+  - id: dev
+    label: Fullstack
+    members:
+      - id: lead
+        label: "Tech Lead & Architect"
+        agent_ref: "local:agents/lead"
+        runtime: claude-code
+        model: opus
+        profile: default
+        cwd: "."
+      - id: implementer
+        label: "Software Engineer"
+        agent_ref: "local:agents/implementer"
+        runtime: claude-code
+        model: sonnet
+        profile: default
+        cwd: "."
+      - id: qa
+        label: "QA & Test Engineer"
+        agent_ref: "local:agents/qa"
+        runtime: gemini
+        profile: default
+        cwd: "."
+        env:
+          GEMINI_SEAT_GUIDANCE: rigs/fullstack-dev/agents/qa/guidance/role.md
+      - id: reviewer
+        label: "Code Reviewer"
+        agent_ref: "local:agents/reviewer"
+        runtime: claude-code
+        model: opus
+        profile: default
+        cwd: "."
+    edges:
+      - kind: delegates_to
+        from: lead
+        to: implementer
+      - kind: delegates_to
+        from: lead
+        to: qa
+      - kind: delegates_to
+        from: lead
+        to: reviewer
+      - kind: can_observe
+        from: qa
+        to: implementer
+      - kind: can_observe
+        from: reviewer
+        to: implementer
+
+edges: []

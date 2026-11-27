@@ -1,0 +1,53 @@
+#!/bin/sh
+# Launcher for Gemini CLI as an OpenRig community harness (see gemini.yaml).
+#
+# Environment it reads (all optional):
+#   OPENRIG_FIRST_INPUT   file holding OpenRig's startup text (set by OpenRig because the preset has first_input: true)
+#   GEMINI_SEAT_GUIDANCE  the seat's role file; a relative path resolves against this repository's root
+#   GEMINI_MODEL          passed as --model; unset leaves Gemini CLI's own default
+#   GEMINI_APPROVAL_MODE  default | auto_edit | yolo | plan  (default: yolo, matching the rigs' builtin:yolo)
+set -eu
+
+# Managed run authority belongs to a parent runner, never to this TUI.
+if [ "${OPENRIG_RUN_ID+x}" = x ]; then
+  unset OPENRIG_RUN_ID OPENRIG_ACTIVITY_HOOK_TOKEN
+fi
+
+gemini="${OPENRIG_GEMINI_BIN:-gemini}"
+
+# Find this repository's root by following the installed symlink back to harness/gemini/.
+self="$0"
+while [ -L "$self" ]; do
+  link=$(readlink "$self")
+  case "$link" in /*) self="$link" ;; *) self="$(dirname "$self")/$link" ;; esac
+done
+repo_root=$(cd "$(dirname "$self")/../.." && pwd -P)
+
+prompt=""
+if [ -n "${GEMINI_SEAT_GUIDANCE:-}" ]; then
+  case "$GEMINI_SEAT_GUIDANCE" in /*) guide="$GEMINI_SEAT_GUIDANCE" ;; *) guide="$repo_root/$GEMINI_SEAT_GUIDANCE" ;; esac
+  if [ -r "$guide" ]; then
+    prompt=$(cat "$guide" && printf '.')
+    prompt=${prompt%.}
+  else
+    echo "openrig-gemini-launch: guidance not found: $guide (starting without it)" >&2
+  fi
+fi
+if [ -n "${OPENRIG_FIRST_INPUT:-}" ]; then
+  first=$(cat "$OPENRIG_FIRST_INPUT" && printf '.')
+  first=${first%.}
+  if [ -n "$prompt" ]; then
+    prompt="$prompt
+
+---
+
+$first"
+  else
+    prompt="$first"
+  fi
+fi
+
+set -- --approval-mode "${GEMINI_APPROVAL_MODE:-yolo}" --skip-trust
+[ -n "${GEMINI_MODEL:-}" ] && set -- "$@" --model "$GEMINI_MODEL"
+[ -n "$prompt" ] && set -- "$@" --prompt-interactive "$prompt"
+exec "$gemini" "$@"

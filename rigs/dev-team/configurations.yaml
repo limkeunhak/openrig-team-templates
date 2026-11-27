@@ -1,0 +1,22 @@
+schema: openrig.bundle-configurations/v1
+recommended: as-written
+seats:
+  dev.implementer:
+    runtimes:
+      gemini: default
+      claude-code: default
+  dev.qa-tester:
+    runtimes:
+      gemini: default
+      claude-code: default
+presets:
+  as-written:
+    dev.dev-lead: claude-code
+    dev.implementer: gemini
+    dev.qa-tester: gemini
+    dev.code-reviewer: claude-code
+  all-claude:
+    dev.dev-lead: claude-code
+    dev.implementer: claude-code
+    dev.qa-tester: claude-code
+    dev.code-reviewer: claude-code

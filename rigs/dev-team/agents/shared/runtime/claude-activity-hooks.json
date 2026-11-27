@@ -1,0 +1,4 @@
+{
+  "openrig_activity_hooks": true,
+  "note": "Selection marker for OpenRig's managed Claude activity-relay hooks; the daemon delivers them."
+}
