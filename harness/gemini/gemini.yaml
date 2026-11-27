@@ -8,6 +8,7 @@ limits:
   - launch-only; no resume (a restore asks for a fresh start)
   - OpenRig places no guidance, skills or startup files; the launcher prepends GEMINI_SEAT_GUIDANCE to the first prompt
   - activity and approval prompts are read from the screen only
+  - a Gemini "Usage limit reached" dialog is not recognized; the seat reads unknown, not needs-attention
   - checked against gemini CLI 0.71.1 flags only, not qualified by OpenRig
 startup_assisted: false
 first_input: true

@@ -39,4 +39,10 @@ OpenRig 0.7.21에는 Gemini 내장 런타임이 없어서 `harness/gemini/`의 �
   경로)를 읽어 OpenRig 시작 메시지 앞에 붙여 첫 프롬프트로 넘깁니다. **런처가 이 clone을 가리키므로 clone을 옮기면 다시 설치하세요.**
 - 모델은 `GEMINI_MODEL`, 승인 모드는 `GEMINI_APPROVAL_MODE`(기본 `yolo`)로 바꿉니다. 예: `rig up ... --env GEMINI_MODEL=<model>`
 - 한계: 재개(resume) 미지원, 활동 상태와 승인 프롬프트는 화면으로만 판단합니다.
+- **사용 한도에 걸리면 seat이 조용히 멈춥니다.** Gemini CLI가 `Usage limit reached` 선택 창을 띄우면 OpenRig는 이를
+  알아보지 못해 `ATTN no` / 활동 `unknown`으로만 표시합니다. Gemini seat이 오래 조용하면 `rig capture <seat>`로 화면을 확인하세요.
 - Gemini 없이 쓰려면 `--preset all-claude`(GitHub 링크로 실행할 때)를 쓰거나 `rig.yaml`의 `runtime: gemini`를 `claude-code`로 바꿉니다.
+
+## License
+
+[Apache-2.0](LICENSE)
